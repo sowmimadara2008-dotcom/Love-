@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Butterfly Love Surprise 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(180deg,#2b1055,#7597de);
+color:white;
+}
+
+/* SCREENS */
+
+.screen{
+position:absolute;
+width:100%;
+height:100vh;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+}
+
+.active{
+display:flex;
+}
+
+/* TIMER */
+
+.timer-title{
+font-family:'Great Vibes',cursive;
+font-size:60px;
+margin-bottom:20px;
+text-shadow:0 0 20px rgba(255,255,255,0.5);
+}
+
+.timer{
+font-size:70px;
+padding:25px 45px;
+border-radius:30px;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(10px);
+box-shadow:0 0 35px rgba(255,255,255,0.3);
+animation:pulse 2s infinite;
+}
+
+/* BUTTERFLY AREA */
+
+#butterflyScreen{
+overflow:hidden;
+}
+
+#butterflyContainer{
+position:absolute;
+width:100%;
+height:100%;
+}
+
+/* BUTTERFLIES */
+
+.butterfly{
+position:absolute;
+font-size:55px;
+cursor:pointer;
+animation:fly linear infinite;
+transition:0.3s;
+z-index:5;
+}
+
+.butterfly:hover{
+transform:scale(1.2);
+}
+
+@keyframes fly{
+
+0%{
+transform:translateY(110vh) translateX(0);
+}
+
+100%{
+transform:translateY(-120vh) translateX(200px);
+}
+
+}
+
+/* BOTTLE */
+
+.bottle{
+position:absolute;
+bottom:10px;
+width:160px;
+height:240px;
+border:6px solid rgba(255,255,255,0.6);
+border-radius:40px 40px 25px 25px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(8px);
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:flex-end;
+padding-bottom:15px;
+}
+
+.bottle::before{
+content:"";
+position:absolute;
+top:-40px;
+width:70px;
+height:50px;
+border:6px solid rgba(255,255,255,0.6);
+border-bottom:none;
+border-radius:20px 20px 0 0;
+background:rgba(255,255,255,0.08);
+}
+
+.captured{
+font-size:30px;
+margin:3px;
+animation:none !important;
+position:relative !important;
+}
+
+/* MESSAGE CARD */
+
+.card{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:320px;
+padding:30px;
+border-radius:25px;
+background:white;
+color:#5c27fe;
+display:none;
+z-index:999;
+box-shadow:0 0 30px rgba(0,0,0,0.4);
+animation:popup 0.4s ease;
+}
+
+.card h2{
+margin-bottom:15px;
+}
+
+.card button{
+margin-top:20px;
+padding:12px 20px;
+border:none;
+border-radius:15px;
+background:#ff4fd8;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* FINAL */
+
+.finalText{
+font-family:'Great Vibes',cursive;
+font-size:90px;
+animation:pulse 1.5s infinite;
+}
+
+.bigHeart{
+font-size:130px;
+margin-top:20px;
+animation:heartBeat 1s infinite;
+}
+
+/* HEARTS */
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:floatUp linear infinite;
+opacity:0.7;
+}
+
+@keyframes floatUp{
+
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+
+/* ANIMATIONS */
+
+@keyframes pulse{
+
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+
+}
+
+@keyframes heartBeat{
+
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+
+}
+
+@keyframes popup{
+
+from{
+transform:translate(-50%,-50%) scale(0.5);
+opacity:0;
+}
+
+to{
+transform:translate(-50%,-50%) scale(1);
+opacity:1;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BGM -->
+
+<audio id="bgm" loop>
+<source src="bgm.mp3" type="audio/mp3">
+</audio>
+
+<!-- TIMER SCREEN -->
+
+<section class="screen active" id="timerScreen">
+
+<h1 class="timer-title">
+A Magical Surprise ✨
+</h1>
+
+<div class="timer" id="timer">
+00:00:10
+</div>
+
+<p style="margin-top:20px;">
+Wait for the butterflies 💜
+</p>
+
+</section>
+
+<!-- BUTTERFLY SCREEN -->
+
+<section class="screen" id="butterflyScreen">
+
+<h1 style="margin-top:40px;font-family:'Great Vibes',cursive;font-size:55px;">
+Catch the butterflies 🦋
+</h1>
+
+<div id="butterflyContainer"></div>
+
+<div class="bottle" id="bottle"></div>
+
+</section>
+
+<!-- LOVE MESSAGE -->
+
+<div class="card" id="messageCard">
+
+<h2>💌 Cute Message</h2>
+
+<p id="messageText"></p>
+
+<button onclick="nextQuote()">
+Next Surprise ✨
+</button>
+
+</div>
+
+<!-- AUTHOR QUOTE -->
+
+<div class="card" id="quoteCard">
+
+<h2>📖 Love Quote</h2>
+
+<p>
+“Whatever our souls are made of, his and mine are the same.”
+<br><br>
+— Emily Brontë 💜
+</p>
+
+<button onclick="showFinal()">
+Final Surprise ❤️
+</button>
+
+</div>
+
+<!-- FINAL -->
+
+<section class="screen" id="finalScreen">
+
+<h1 class="finalText">
+LOVE YOU ❤️
+</h1>
+
+<div class="bigHeart">
+💖
+</div>
+
+</section>
+
+<script>
+
+/* MUSIC */
+
+document.body.addEventListener("click",()=>{
+
+document.getElementById("bgm").play();
+
+},{once:true});
+
+/* TIMER */
+
+let time = 10;
+
+const timer = document.getElementById("timer");
+
+const timerScreen = document.getElementById("timerScreen");
+
+const butterflyScreen = document.getElementById("butterflyScreen");
+
+const finalScreen = document.getElementById("finalScreen");
+
+const countdown = setInterval(()=>{
+
+let hrs = String(Math.floor(time/3600)).padStart(2,'0');
+
+let mins = String(Math.floor((time%3600)/60)).padStart(2,'0');
+
+let secs = String(time%60).padStart(2,'0');
+
+timer.innerHTML = `${hrs}:${mins}:${secs}`;
+
+time--;
+
+if(time < 0){
+
+clearInterval(countdown);
+
+timerScreen.classList.remove("active");
+
+butterflyScreen.classList.add("active");
+
+createButterflies();
+
+createHearts();
+
+}
+
+},1000);
+
+/* LOVE FLIRT MESSAGES */
+
+const messages = [
+
+"Are you magic? Because you make everything beautiful 💖",
+
+"I think butterflies are jealous of your smile 🥰",
+
+"If loving you was a job, I’d never resign 💜",
+
+"Every butterfly reminds me of you ✨",
+
+"You stole my heart more softly than these butterflies ❤️"
+
+];
+
+/* CREATE BUTTERFLIES */
+
+let clickedCount = 0;
+
+function createButterflies(){
+
+const container =
+document.getElementById("butterflyContainer");
+
+for(let i=0;i<5;i++){
+
+const butterfly =
+document.createElement("div");
+
+butterfly.classList.add("butterfly");
+
+butterfly.innerHTML = "🦋";
+
+butterfly.style.left =
+Math.random()*90 + "%";
+
+butterfly.style.top =
+Math.random()*100 + "%";
+
+butterfly.style.animationDuration =
+(6 + Math.random()*4) + "s";
+
+butterfly.onclick = ()=>{
+
+if(butterfly.classList.contains("captured"))
+return;
+
+clickedCount++;
+
+document.getElementById("messageText")
+.innerHTML = messages[i];
+
+document.getElementById("messageCard")
+.style.display = "block";
+
+/* MOVE TO BOTTLE */
+
+butterfly.classList.add("captured");
+
+document.getElementById("bottle")
+.appendChild(butterfly);
+
+if(clickedCount === 5){
+
+setTimeout(()=>{
+
+document.getElementById("messageCard")
+.style.display = "none";
+
+document.getElementById("quoteCard")
+.style.display = "block";
+
+},1500);
+
+}
+
+};
+
+container.appendChild(butterfly);
+
+}
+
+}
+
+/* HEARTS */
+
+function createHearts(){
+
+setInterval(()=>{
+
+const heart =
+document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML = "💖";
+
+heart.style.left =
+Math.random()*100 + "%";
+
+heart.style.fontSize =
+(20 + Math.random()*25) + "px";
+
+heart.style.animationDuration =
+(4 + Math.random()*4) + "s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},7000);
+
+},400);
+
+}
+
+/* NEXT QUOTE */
+
+function nextQuote(){
+
+document.getElementById("messageCard")
+.style.display = "none";
+
+}
+
+/* FINAL */
+
+function showFinal(){
+
+document.getElementById("quoteCard")
+.style.display = "none";
+
+butterflyScreen.classList.remove("active");
+
+finalScreen.classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>
